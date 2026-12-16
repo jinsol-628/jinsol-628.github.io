@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김진솔 애니메이션 PD · AI 콘텐츠 포트폴리오</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="icon" href="./img/jinsol.ico" type="image/x-icon" />
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue',
+        'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background-color: #ffffff;
+      color: #1a1a1a;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #94a3b8;
+      border-radius: 4px;
+    }
+
+    /* 16:9 반응형 유튜브 컨테이너 */
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    }
+    .video-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 세로형 쇼츠 컨테이너 (9:16) */
+    .shorts-container {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+    .shorts-container iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 선택된 스킬 탭 강조 */
+    .skill-tab.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+    .skill-tab.active .skill-sub {
+      color: #dbeafe;
+    }
+
+    /* 선택된 프로젝트 카드 강조 */
+    .project-card.active-card {
+      ring: 2px solid #2563eb;
+      border-color: #2563eb;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.16);
+    }
+
+    .mobile-br {
+      display: none;
+    }
+    @media (max-width: 480px) {
+      .mobile-br {
+        display: block;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased bg-white text-gray-900">
+  <!-- Header Section -->
+  <header class="bg-[#1a1a1a]/90 backdrop-blur-md text-white py-4 px-4 sticky top-0 z-50 shadow-md">
+    <div class="container mx-auto max-w-6xl flex justify-between items-center relative">
+      <a href="#" class="text-xl md:text-2xl font-bold tracking-tight text-blue-400">Kim Jinsol</a>
+
+      <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg hover:bg-gray-800" aria-label="메뉴 열기">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+
+      <nav id="nav-menu" class="hidden md:flex space-x-6 text-base font-medium">
+        <a href="#skills" class="hover:text-blue-400 transition">Skills</a>
+        <a href="#pd-projects" class="hover:text-blue-400 transition">PD &amp; AI Projects</a>
+        <a href="#ani-projects" class="hover:text-blue-400 transition">3D Animation</a>
+        <a href="#about" class="hover:text-blue-400 transition">About me</a>
+        <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="py-20 md:py-28 px-4 bg-gradient-to-b from-blue-50/70 to-white">
+    <div class="container mx-auto max-w-4xl text-center">
+      <div class="inline-flex flex-wrap justify-center gap-2 mb-6">
+        <span class="px-3.5 py-1 text-xs md:text-sm font-semibold rounded-full bg-blue-100 text-blue-700">
+          Animation Line PD
+        </span>
+        <span class="px-3.5 py-1 text-xs md:text-sm font-semibold rounded-full bg-sky-100 text-sky-700">
+          제작관리 · 애니메틱
+        </span>
+        <span class="px-3.5 py-1 text-xs md:text-sm font-semibold rounded-full bg-indigo-100 text-indigo-700">
+          AI Image &amp; Video Creator
+        </span>
+      </div>
+
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight">
+        안녕하세요, <br class="mobile-br" />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-sky-500">김진솔</span>입니다.
+      </h1>
+
+      <p class="text-base md:text-xl mt-6 max-w-2xl mx-auto text-gray-600 leading-relaxed">
+        3D 애니메이터의 현장 이해도를 바탕으로 제작의 흐름을 잇고,<br class="hidden md:block" />
+        AI 실무로 작품의 완성도와 콘텐츠의 매력을 넓혀가는 제작관리 PD입니다.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="#pd-projects" class="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition shadow-sm">
+          대표 프로젝트 보기
+        </a>
+        <a href="#about" class="px-6 py-3 rounded-xl bg-white text-gray-700 font-semibold border border-gray-300 hover:border-blue-400 hover:text-blue-600 transition">
+          경력 및 툴 보기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="bg-gray-50 py-16 md:py-24 px-4 border-y border-gray-200/80">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Skills</h2>
+        <p class="text-gray-500 mt-2 text-sm md:text-base">각 항목을 선택하면 상세 경력기술과 작업 화면을 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-8 items-start">
+        <!-- Left Column: 4 Core Skill Tabs -->
+        <div class="w-full md:w-1/3">
+          <ul id="skills-list" class="space-y-3">
+            <li
+              class="skill-tab active p-4 bg-white border border-gray-200 rounded-xl shadow-sm cursor-pointer transition hover:border-blue-400"
+              data-skill-id="project-management"
+            >
+              <div class="text-base md:text-lg font-bold">프로젝트 스케줄 · 제작 관리</div>
+              <div class="skill-sub text-xs text-gray-500 mt-1">일정 조율 · 외주 발주 · 애니메틱 &amp; 씬리스트</div>
+            </li>
+            <li
+              class="skill-tab p-4 bg-white border border-gray-200 rounded-xl shadow-sm cursor-pointer transition hover:border-blue-400"
+              data-skill-id="asset-automation"
+            >
+              <div class="text-base md:text-lg font-bold">어셋 · 데이터 관리 및 자동화</div>
+              <div class="skill-sub text-xs text-gray-500 mt-1">파이썬 FTP 어셋 대조기 · 체크리스트 시트</div>
+            </li>
+            <li
+              class="skill-tab p-4 bg-white border border-gray-200 rounded-xl shadow-sm cursor-pointer transition hover:border-blue-400"
+              data-skill-id="ai-production"
+            >
+              <div class="text-base md:text-lg font-bold">AI 이미지 · 영상 제작</div>
+              <div class="skill-sub text-xs text-gray-500 mt-1">콘티 디벨롭 · FX · 쇼츠 · 전시 영상 협업</div>
+            </li>
+            <li
+              class="skill-tab p-4 bg-white border border-gray-200 rounded-xl shadow-sm cursor-pointer transition hover:border-blue-400"
+              data-skill-id="animation-experience"
+            >
+              <div class="text-base md:text-lg font-bold">애니메이터 경험</div>
+              <div class="skill-sub text-xs text-gray-500 mt-1">TV · 드라마 · 전시 3D 애니메이팅 실무</div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Column: Skill Details -->
+        <div class="w-full md:w-2/3 bg-white border border-gray-200 rounded-2xl shadow-sm p-6 md:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 id="skill-title" class="text-xl md:text-2xl font-bold text-blue-600"></h3>
+            <span id="skill-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-blue-700"></span>
+          </div>
+
+          <div class="w-full bg-gray-100 rounded-xl overflow-hidden mb-6 border border-gray-200 flex items-center justify-center min-h-[220px] md:min-h-[300px]">
+            <img
+              id="skill-image"
+              src=""
+              alt=""
+              class="w-full max-h-[360px] object-contain"
+              onerror="this.style.display='none'; document.getElementById('skill-img-fallback').classList.remove('hidden');"
+            />
+            <div id="skill-img-fallback" class="hidden text-center p-8 text-gray-400 text-sm">
+              <i class="fa-regular fa-image text-3xl mb-2 block"></i>
+              <span id="skill-img-path"></span> 파일을 준비해 넣으면 여기에 표시됩니다.
+            </div>
+          </div>
+
+          <div id="skill-description" class="space-y-4 text-sm md:text-base leading-relaxed text-gray-700"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tier 1: PD & AI Projects Section -->
+  <section id="pd-projects" class="py-16 md:py-24 px-4 bg-white">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Featured Works · 2025 – 2026</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-1">PD &amp; AI Projects</h2>
+        <p class="text-gray-500 mt-2 text-sm md:text-base">
+          카드를 클릭하면 영상, 이미지 및 상세 참여 내역을 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 4 Featured Cards (2x2 Grid) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Card 1 -->
+        <button
+          type="button"
+          class="project-card pd-card text-left group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-blue-400 transition"
+          data-pd-id="gangchi-main"
+        >
+          <div class="aspect-video bg-gray-100 relative overflow-hidden">
+            <!-- [수정 필요] 강치아일랜드 본편 대표 썸네일 경로 -->
+            <img
+              src="./img/pd_gangchi_main.jpg"
+              alt="강치아일랜드 본편 제작관리 및 FX"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              onerror="this.style.display='none';"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-blue-600 text-white shadow">
+              본편 제작관리 · FX
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-blue-600 transition">
+              &lt;강치아일랜드&gt; 시즌 1–3 제작관리 &amp; AI FX
+            </h3>
+            <p class="text-sm text-gray-600 mt-2">
+              전체 일정·외주 발주, 1차 애니메틱·씬리스트 정리 및 AI 기반 FX 작업
+            </p>
+          </div>
+        </button>
+
+        <!-- Card 2 -->
+        <button
+          type="button"
+          class="project-card pd-card text-left group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-blue-400 transition"
+          data-pd-id="gangchi-shorts"
+        >
+          <div class="aspect-video bg-gray-100 relative overflow-hidden">
+            <!-- [수정 필요] 강치 쇼츠 & 배경화면 썸네일 경로 -->
+            <img
+              src="./img/pd_gangchi_shorts.jpg"
+              alt="강치아일랜드 AI 유튜브 쇼츠 및 월간 배경화면"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              onerror="this.style.display='none';"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-sky-600 text-white shadow">
+              기획 · AI 숏폼 · 배경화면
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-blue-600 transition">
+              AI 유튜브 쇼츠 &amp; 월간 배경화면 제작
+            </h3>
+            <p class="text-sm text-gray-600 mt-2">
+              비방영기 캐릭터 접점 확대를 위해 직접 제안·제작한 AI 쇼츠 및 월간 배경화면
+            </p>
+          </div>
+        </button>
+
+        <!-- Card 3 -->
+        <button
+          type="button"
+          class="project-card pd-card text-left group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-blue-400 transition"
+          data-pd-id="exhibition-ai"
+        >
+          <div class="aspect-video bg-gray-100 relative overflow-hidden">
+            <!-- [수정 필요] 오프라인 전시 대표 썸네일 경로 -->
+            <img
+              src="./img/pd_exhibition.jpg"
+              alt="오프라인 전시 AI 영상 프로젝트"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              onerror="this.style.display='none';"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-indigo-600 text-white shadow">
+              오프라인 전시 송출 · 협업
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-blue-600 transition">
+              오프라인 전시 AI 영상 프로젝트 모음
+            </h3>
+            <p class="text-sm text-gray-600 mt-2">
+              우리은행 · 부산신항 · 예천 벅스루미나 · 어린이정원역 · 독도평화호 전시 참여
+            </p>
+          </div>
+        </button>
+
+        <!-- Card 4 -->
+        <button
+          type="button"
+          class="project-card pd-card text-left group bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-blue-400 transition"
+          data-pd-id="proposal-asset"
+        >
+          <div class="aspect-video bg-gray-100 relative overflow-hidden">
+            <!-- [수정 필요] 제안서 콘티 디벨롭 & 어셋 디자인 썸네일 경로 -->
+            <img
+              src="./img/pd_proposal.jpg"
+              alt="AI 제안서 콘티 디벨롭 및 어셋 디자인"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              onerror="this.style.display='none';"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full bg-emerald-600 text-white shadow">
+              콘티 디벨롭 · 어셋 디자인
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg md:text-xl font-bold text-gray-900 group-hover:text-blue-600 transition">
+              AI 제안서 콘티 디벨롭 &amp; 어셋 디자인
+            </h3>
+            <p class="text-sm text-gray-600 mt-2">
+              감독님 러프 스케치의 AI 시각화 디벨롭 및 콘티 발주용 어셋 디자인 작업
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- PD & AI Project Detail Drawer -->
+      <div id="pd-detail-box" class="hidden mt-10 bg-gray-50 border border-gray-200 rounded-2xl p-6 md:p-10 shadow-sm">
+        <div class="flex justify-between items-start gap-4 mb-6">
+          <div>
+            <span id="pd-detail-tag" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700 mb-2"></span>
+            <h3 id="pd-detail-title" class="text-2xl md:text-3xl font-bold text-gray-900"></h3>
+          </div>
+          <button
+            type="button"
+            id="pd-detail-close"
+            class="text-gray-400 hover:text-gray-700 p-2 rounded-lg transition"
+            aria-label="상세 닫기"
+          >
+            <i class="fa-solid fa-xmark text-2xl"></i>
+          </button>
+        </div>
+        <div id="pd-detail-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tier 2: 3D Animation Projects Section -->
+  <section id="ani-projects" class="py-16 md:py-24 px-4 bg-gray-50 border-t border-gray-200/80">
+    <div class="container mx-auto max-w-6xl">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Filmography · 2021 – 2025</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-1">3D Animation Projects</h2>
+        <p class="text-gray-500 mt-2 text-sm md:text-base">
+          애니메이터로 참여한 TV 애니메이션·드라마·MV 작품입니다. 클릭하면 참여 컷 영상을 볼 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 4x2 Responsive Grid (기존 아코디언 모바일 깨짐 개선) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="콩순이">
+          <img src="https://image.tving.com/ntgs/contents/CTC/caip/CAIP0500/ko/20250402/1035/P001769520.jpg/dims/resize/1280" alt="Project 콩순이" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2025 · 3D 애니메이팅</span>
+            <span class="text-sm md:text-base font-bold text-white">콩순이</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="티니핑">
+          <img src="https://i.namu.wiki/i/SMiYsUsPjbAtzwdsMWFm-7vcmcYtXH6iSGsCS4MOrITZDxPBDqlKtaF9adQL8pv-CLG_rkXpjU4ZPP0J-A11og.webp" alt="Project 티니핑" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2024 · 3D 애니메이팅</span>
+            <span class="text-sm md:text-base font-bold text-white">슈팅스타 캐치! 티니핑</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="카비온">
+          <img src="https://programres.kbs.co.kr/t2023-0005/2023/8/28/1693195735096_460724.jpg" alt="Project 카비온" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2023 · 3D 애니메이팅</span>
+            <span class="text-sm md:text-base font-bold text-white">카비온</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="스위트홈2">
+          <img src="https://image-cdn.hypb.st/https%3A%2F%2Fkr.hypebeast.com%2Ffiles%2F2021%2F12%2Fnetflix-original-series-sweet-home-season-2-production-news-tw.jpg?w=1080&cbr=1&q=90&fit=max" alt="Project 스위트홈 시즌2" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2022–2023 · 드라마</span>
+            <span class="text-sm md:text-base font-bold text-white">스위트홈 시즌2</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="엄마까투리">
+          <img src="https://ilovecharacter.com/news/data/20230302/p1065602557661432_863_thum.jpg" alt="Project 엄마까투리 시즌5" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2022 · 3D 애니메이팅</span>
+            <span class="text-sm md:text-base font-bold text-white">엄마까투리 시즌5</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="슈퍼윙스8">
+          <img src="https://mblogthumb-phinf.pstatic.net/MjAyNDAzMDVfMjQg/MDAxNzA5NjMwNTEwMDI3.JE8gB96QVZ1XFMzgpKzINivrGmzxBjiBwG7Hh1J0Ebwg.maTGyVuYceAWzxBR8hl4T4STUGRxpTmhsH2WV18ZsI4g.JPEG/SW8_POSTER_02.jpg?type=w800" alt="Project 슈퍼윙스 시즌8" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2022–2023 · 3D 애니메이팅</span>
+            <span class="text-sm md:text-base font-bold text-white">슈퍼윙스 시즌8</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="방과후전쟁활동">
+          <img src="https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2023/03/02/09f7d299-99e8-4305-be8c-cf47230e31e2.jpg" alt="Project 방과후 전쟁활동" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2021–2023 · 드라마</span>
+            <span class="text-sm md:text-base font-bold text-white">방과 후 전쟁활동</span>
+          </div>
+        </button>
+
+        <button type="button" class="project-card ani-card group relative rounded-xl overflow-hidden aspect-[4/3] bg-gray-200 shadow-sm border border-gray-200" data-project-id="카트라이더">
+          <img src="https://i.ytimg.com/vi/9XCXH_oj2uI/maxresdefault.jpg" alt="Project 카트라이더 MV" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex flex-col justify-end p-3.5 text-left">
+            <span class="text-[11px] text-blue-300 font-semibold">2021 · 레이아웃/블로킹</span>
+            <span class="text-sm md:text-base font-bold text-white">카트라이더 MV</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- 3D Animation Project Details Box (글자색 가독성 버그 수정 완료) -->
+      <div id="project-details" class="hidden mt-10 bg-white border border-gray-200 rounded-2xl p-6 md:p-10 shadow-sm">
+        <div id="project-details-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 md:py-24 px-4 bg-white border-t border-gray-200/80">
+    <div class="container mx-auto max-w-4xl">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">About me</h2>
+        <p class="text-gray-500 mt-2 text-sm md:text-base">총 경력 4년 9개월 (제작관리 PD · 3D 애니메이터 · AI 콘텐츠 제작)</p>
+      </div>
+
+      <div class="space-y-6 text-gray-700">
+        <!-- Profile -->
+        <div class="p-6 md:p-8 bg-gray-50 border border-gray-200 rounded-2xl">
+          <h3 class="text-xl font-bold text-blue-600 mb-4 flex items-center gap-2">
+            <i class="fa-regular fa-id-card"></i> Profile
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm md:text-base">
+            <p><strong class="text-gray-900">이름 / 생년월일:</strong> 김진솔 (1998.06.28)</p>
+            <p><strong class="text-gray-900">학력:</strong> 동아방송예술대학교 디지털영상디자인과 졸업</p>
+          </div>
+        </div>
+
+        <!-- Career -->
+        <div class="p-6 md:p-8 bg-gray-50 border border-gray-200 rounded-2xl">
+          <h3 class="text-xl font-bold text-blue-600 mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-briefcase"></i> 경력 사항
+          </h3>
+          <div class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <strong class="text-lg text-gray-900">픽셀플레넷 · 제작관리 / 라인PD</strong>
+                <span class="text-xs md:text-sm font-semibold text-blue-600">2025.09 ~ 재직중 (1년 4개월)</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1.5 mt-2 text-sm md:text-base text-gray-700">
+                <li>&lt;강치아일랜드&gt; 시즌 1·2 제작관리 및 시즌 3 제작 진행 (전체 일정 조율, 콘티·애니·FX 외주 발주, 녹음실 대본 전달 및 사운드 믹싱본 수령)</li>
+                <li>프리미어 1차 애니메틱 편집, 대사 수정 및 선녹음 대본 작성, 컷 번호 분할 및 연출노트용 씬리스트 정리</li>
+                <li>AI 활용 파이썬 서버·FTP 어셋 대조 실행 프로그램 제작 및 에피소드별 모션·FX 체크리스트 시트 구축</li>
+                <li>AI 기반 제안서 콘티 디벨롭, 어셋 디자인·FX, 유튜브 쇼츠·월간 배경화면 기획 및 제작, 오프라인 전시 영상 제작·협업</li>
+              </ul>
+            </div>
+
+            <div class="border-l-4 border-gray-300 pl-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <strong class="text-base md:text-lg text-gray-900">(주)아이콘픽쳐스 · 3D 애니메이터</strong>
+                <span class="text-xs md:text-sm text-gray-500">2024.10 ~ 2025.04 (7개월)</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1 mt-1.5 text-sm md:text-base text-gray-700">
+                <li>TV 애니메이션 3D 애니메이팅</li>
+              </ul>
+            </div>
+
+            <div class="border-l-4 border-gray-300 pl-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <strong class="text-base md:text-lg text-gray-900">(주)에이브스튜디오 · PD / AD / FD</strong>
+                <span class="text-xs md:text-sm text-gray-500">2024.05 ~ 2024.10 (6개월)</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1 mt-1.5 text-sm md:text-base text-gray-700">
+                <li>프로젝트 스케줄 관리, BG/CH/PR 어셋 관리</li>
+                <li>룩뎁/스킬 레퍼런스 보드 작성, 완구 패키지 이미지 제작</li>
+              </ul>
+            </div>
+
+            <div class="border-l-4 border-gray-300 pl-4">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <strong class="text-base md:text-lg text-gray-900">에스와이미디어 · 3D 애니메이터</strong>
+                <span class="text-xs md:text-sm text-gray-500">2021.08 ~ 2023.11 (2년 4개월)</span>
+              </div>
+              <ul class="list-disc list-inside space-y-1 mt-1.5 text-sm md:text-base text-gray-700">
+                <li>TV 애니메이션, 드라마, 지역 전시 3D 애니메이팅</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Competencies & Tools -->
+        <div class="p-6 md:p-8 bg-gray-50 border border-gray-200 rounded-2xl">
+          <h3 class="text-xl font-bold text-blue-600 mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-screwdriver-wrench"></i> 역량 및 활용 툴
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm md:text-base">
+            <div>
+              <p class="font-bold text-gray-900 mb-2">제작관리 · 실무 역량</p>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>스케줄 · 외주 발주 관리</li>
+                <li>1차 애니메틱 · 씬리스트</li>
+                <li>파이프라인 자동화 · 시트 설계</li>
+                <li>내·외부 파트 커뮤니케이션</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-gray-900 mb-2">AI &amp; 자동화 Tools</p>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Seedance 2.0 / 2.5 (영상)</li>
+                <li>Kling 2.0 (영상)</li>
+                <li>Nano Banana 2.1 / GPT 2.6 (이미지)</li>
+                <li>Python (AI 활용 업무 자동화)</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-bold text-gray-900 mb-2">그래픽 &amp; 편집 Tools</p>
+              <ul class="list-disc list-inside space-y-1 text-gray-700">
+                <li>Adobe Premiere / Photoshop</li>
+                <li>Illustrator / Maya</li>
+                <li>Excel / Google Sheets</li>
+                <li>Microsoft PowerPoint</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 md:py-20 px-4 bg-gray-50 border-t border-gray-200/80">
+    <div class="container mx-auto text-center max-w-md">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Contact</h2>
+      <div class="flex justify-center items-center space-x-4 mb-5">
+        <a href="mailto:kjsev789@naver.com" class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-blue-600 hover:border-blue-400 transition shadow-sm" aria-label="이메일 보내기">
+          <i class="fa-solid fa-envelope text-xl"></i>
+        </a>
+        <a href="tel:010-2449-6910" class="w-12 h-12 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-700 hover:text-blue-600 hover:border-blue-400 transition shadow-sm" aria-label="전화 걸기">
+          <i class="fa-solid fa-phone text-xl"></i>
+        </a>
+      </div>
+      <p class="text-base md:text-lg font-medium text-gray-800">kjsev789@naver.com</p>
+      <p class="mt-1 text-base md:text-lg text-gray-600">010-2449-6910</p>
+    </div>
+  </section>
+
+  <footer class="text-center text-gray-500 py-6 border-t border-gray-200 bg-white text-sm">
+    &copy; 2026 김진솔. All Rights Reserved.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Menu Toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const navMenu = document.getElementById('nav-menu');
+
+      mobileMenuButton.addEventListener('click', () => {
+        navMenu.classList.toggle('hidden');
+        navMenu.classList.toggle('absolute');
+        navMenu.classList.toggle('top-14');
+        navMenu.classList.toggle('right-0');
+        navMenu.classList.toggle('flex');
+        navMenu.classList.toggle('flex-col');
+        navMenu.classList.toggle('space-y-3');
+        navMenu.classList.toggle('space-x-6');
+        navMenu.classList.toggle('p-5');
+        navMenu.classList.toggle('bg-[#1a1a1a]');
+        navMenu.classList.toggle('rounded-xl');
+        navMenu.classList.toggle('shadow-xl');
+      });
+
+      // 2. Skills Data (4 Core Categories)
+      const skillsData = {
+        'project-management': {
+          title: '프로젝트 스케줄 · 제작 관리',
+          badge: '일정 · 외주 · 애니메틱',
+          image: './img/schedule.gif',
+          html: `
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">제작 일정 조율 및 외주 관리</h4>
+              <p>콘티·애니메이션·FX 외주 발주와 작업자 커뮤니케이션, 녹음실 대본 전달 및 최종 사운드 믹싱본 수령까지 제작 진행을 조율했습니다. 마감 지연을 줄이기 위해 발주 전 어셋 디자인을 정리하고 마감 2주 전 사전 확인과 1차 러프 콘티 수령을 이어갔습니다. 애니메이션과 사운드 일정은 1주씩 여유를 두어 설계했으며, 일정이 촉박할 때는 OK 컷 최종 파일부터 우선 전달받아 선렌더가 가능하도록 대응했습니다.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">애니메틱 편집 및 씬리스트 정리</h4>
+              <p>콘티를 받아 프리미어로 1차 애니메틱을 편집하고, 상황에 맞게 대사를 다듬어 선녹음 대본 작성과 오디오 싱크 편집까지 맡았습니다. 감독님 최종 수정이 완료되면 컷 번호를 분할하고 연출노트용 씬리스트 시트로 정리해 본편 제작이 원활히 이어지도록 지원했습니다.</p>
+            </div>
+          `,
+        },
+        'asset-automation': {
+          title: '어셋 · 데이터 관리 및 자동화',
+          badge: 'Python · Sheets',
+          image: './img/asset.gif',
+          html: `
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">어셋 업데이트 확인 프로그램 제작 (Python)</h4>
+              <p>내부 서버와 FTP 서버의 어셋 업데이트 여부가 달라 외주에 구버전 파일이 넘어가는 문제를 줄이기 위해, AI를 활용해 파이썬 실행 프로그램을 직접 만들었습니다. 각 에피소드 시트의 어셋 리스트를 두 서버와 대조해 미업로드 파일과 이전 저장 날짜를 한눈에 확인할 수 있도록 공유했습니다.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">체크리스트 시트 및 어셋·레퍼런스 정리</h4>
+              <p>AI를 활용해 전체 일정표와 에피소드별 관리 시트를 구성했습니다. 모션·FX 체크리스트 탭을 추가하고 OK 컷 중 파이널 파일이 업로드된 항목만 완료로 표시되게 정리해 후반팀의 혼동을 줄였습니다. 이전 프로젝트에서는 배경·캐릭터·프랍 어셋 관리와 룩뎁·스킬 레퍼런스 보드 작성 업무도 함께 수행했습니다.</p>
+            </div>
+          `,
+        },
+        'ai-production': {
+          title: 'AI 이미지 · 영상 제작',
+          badge: 'Seedance · Kling · Nano Banana · GPT',
+          // [수정 필요] AI 콘티 디벨롭 / FX / 쇼츠 하이라이트 GIF 파일 추가
+          image: './img/ai_work.gif',
+          html: `
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">제안서 콘티 디벨롭 및 어셋·FX 디자인</h4>
+              <p>나노바나나 2.1과 GPT 2.6을 활용해 감독님의 러프 스케치를 제안서용 콘티 이미지로 다듬고, 시나리오 완료와 애니메이션 발주 사이의 타이트한 일정에 맞춰 어셋 디자인과 FX 소스를 제작했습니다.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">숏폼·전시 AI 영상 제작 및 크레딧 최적화</h4>
+              <p>크레딧을 절감하기 위해 간단한 컷은 클링 2.0, 핵심 컷은 시댄스 2.0·2.5로 나눠 작업했습니다. 비방영기에도 캐릭터를 알리고자 먼저 제안해 AI 유튜브 쇼츠와 월간 배경화면을 제작했으며, 오프라인 전시(우리은행·부산신항·예천 벅스루미나·어린이정원역·독도평화호)에서는 일부 영상을 단독 제작하거나 AI 소스를 만들어 모션 작업자와 협업해 송출까지 마무리했습니다.</p>
+            </div>
+          `,
+        },
+        'animation-experience': {
+          title: '애니메이터 경험',
+          badge: '3D Animation Pipeline',
+          image: './img/ani.gif',
+          html: `
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">TV·드라마·전시 3D 애니메이션 실무</h4>
+              <p>&lt;티니핑&gt;, &lt;콩순이&gt;, &lt;슈퍼윙스8&gt;, &lt;스위트홈 시즌2&gt;, &lt;방과 후 전쟁활동&gt; 등 다수의 TV 애니메이션과 드라마 프로젝트에서 3D 애니메이팅, 레이아웃 및 블로킹 작업을 수행했습니다.</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">현장 이해도를 바탕으로 한 소통</h4>
+              <p>직접 컷을 완성하며 제작 파이프라인과 작업자들의 공수를 몸소 익혔습니다. 덕분에 애니메이션 외주 문의가 들어왔을 때 빠르게 답해 작업이 홀드되는 시간을 줄였고, 후반·어셋 등 다른 파트의 문의는 담당자와 꼼꼼히 확인해 오차 없이 전달했습니다.</p>
+            </div>
+          `,
+        },
+      };
+
+      const skillItems = document.querySelectorAll('#skills-list li');
+      const skillTitleEl = document.getElementById('skill-title');
+      const skillBadgeEl = document.getElementById('skill-badge');
+      const skillDescriptionEl = document.getElementById('skill-description');
+      const skillImageEl = document.getElementById('skill-image');
+      const skillFallbackEl = document.getElementById('skill-img-fallback');
+      const skillPathEl = document.getElementById('skill-img-path');
+
+      function updateSkillContent(skillId) {
+        const data = skillsData[skillId];
+        if (!data) return;
+
+        skillItems.forEach((el) => {
+          el.classList.toggle('active', el.getAttribute('data-skill-id') === skillId);
+        });
+
+        skillTitleEl.textContent = data.title;
+        skillBadgeEl.textContent = data.badge;
+        skillDescriptionEl.innerHTML = data.html;
+
+        skillFallbackEl.classList.add('hidden');
+        skillPathEl.textContent = data.image;
+        skillImageEl.style.display = 'block';
+        skillImageEl.src = data.image;
+        skillImageEl.alt = data.title;
+      }
+
+      skillItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          updateSkillContent(item.getAttribute('data-skill-id'));
+        });
+      });
+      updateSkillContent('project-management');
+
+      // 3. PD & AI Projects Detail Data
+      // [수정 필요] 아래 유튜브 embed URL(YOUTUBE_ID_...)과 이미지 경로(./img/...)를 실제 작업물로 교체하세요.
+      const pdProjectsData = {
+        'gangchi-main': {
+          tag: '본편 제작관리 · 애니메틱 · AI FX',
+          title: '<강치아일랜드> 시즌 1–3 제작관리 & AI FX',
+          html: `
+            <div class="space-y-8">
+              <div class="video-container">
+                <!-- [수정 필요] 강치아일랜드 본편 또는 AI FX 릴 유튜브 임베드 주소 -->
+                <iframe
+                  src="https://www.youtube.com/embed/YOUTUBE_ID_GANGCHI_FX"
+                  title="강치아일랜드 본편 및 FX 작업"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm md:text-base">
+                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                  <h4 class="font-bold text-gray-900 mb-2">담당 업무 (제작관리 · 애니메틱)</h4>
+                  <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li>시즌 1·2 제작관리 완료 및 시즌 3 제작 진행</li>
+                    <li>콘티·애니메이션·FX 외주 발주 및 작업자 커뮤니케이션</li>
+                    <li>프리미어 1차 애니메틱 편집, 대사 수정 및 선녹음 대본 작성</li>
+                    <li>감독님 최종 확정 후 컷 번호 분할 및 연출노트용 씬리스트 정리</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-gray-200">
+                  <h4 class="font-bold text-gray-900 mb-2">AI FX 및 파이프라인 지원</h4>
+                  <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li>시댄스 2.0·2.5 / 클링 2.0을 활용한 AI FX 소스 제작</li>
+                    <li>파이썬 내부·FTP 서버 어셋 대조 프로그램 제작 및 공유</li>
+                    <li>에피소드별 모션·FX 체크리스트 및 OK 컷 완료 연동 시트 운영</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `,
+        },
+
+        'gangchi-shorts': {
+          tag: '기획 · AI 유튜브 쇼츠 · 월간 배경화면',
+          title: '<강치아일랜드> AI 유튜브 쇼츠 & 월간 배경화면',
+          html: `
+            <div class="space-y-8">
+              <p class="text-gray-700 leading-relaxed text-sm md:text-base">
+                방영이 안 되는 시기에도 사람들이 캐릭터를 계속 좋아하고 찾아볼 수 있도록 직접 제안해 시작한 프로젝트입니다.
+                AI 유튜브 쇼츠의 기획부터 영상 제작까지 주도하고, 매달 디지털 배경화면을 제작해 마케팅 담당자와 협업했습니다.
+              </p>
+
+              <!-- [수정 필요] 대표 쇼츠 유튜브 임베드 2~3개 (youtu.be/아이디 -> youtube.com/embed/아이디) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="shorts-container">
+                  <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_SHORTS_1" title="강치 쇼츠 1" allowfullscreen></iframe>
+                </div>
+                <div class="shorts-container">
+                  <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_SHORTS_2" title="강치 쇼츠 2" allowfullscreen></iframe>
+                </div>
+                <div class="shorts-container">
+                  <iframe src="https://www.youtube.com/embed/YOUTUBE_ID_SHORTS_3" title="강치 쇼츠 3" allowfullscreen></iframe>
+                </div>
+              </div>
+
+              <!-- 월간 배경화면 스틸 이미지 -->
+              <div>
+                <h4 class="font-bold text-gray-900 mb-3">월간 배경화면 제작 예시</h4>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <img src="./img/wallpaper_01.jpg" alt="배경화면 1" class="rounded-xl border border-gray-200 w-full aspect-[9/16] object-cover bg-gray-100" onerror="this.alt='wallpaper_01.jpg 추가 필요';" />
+                  <img src="./img/wallpaper_02.jpg" alt="배경화면 2" class="rounded-xl border border-gray-200 w-full aspect-[9/16] object-cover bg-gray-100" onerror="this.alt='wallpaper_02.jpg 추가 필요';" />
+                  <img src="./img/wallpaper_03.jpg" alt="배경화면 3" class="rounded-xl border border-gray-200 w-full aspect-[9/16] object-cover bg-gray-100" onerror="this.alt='wallpaper_03.jpg 추가 필요';" />
+                  <img src="./img/wallpaper_04.jpg" alt="배경화면 4" class="rounded-xl border border-gray-200 w-full aspect-[9/16] object-cover bg-gray-100" onerror="this.alt='wallpaper_04.jpg 추가 필요';" />
+                </div>
+              </div>
+            </div>
+          `,
+        },
+
+        'exhibition-ai': {
+          tag: '오프라인 전시 송출 · AI 영상 제작 & 모션 협업',
+          title: '오프라인 전시 AI 영상 프로젝트 모음',
+          html: `
+            <div class="space-y-8">
+              <p class="text-gray-700 leading-relaxed text-sm md:text-base">
+                크레딧 효율에 맞춰 시댄스 2.0·2.5와 클링 2.0을 활용해 실제 오프라인 전시 송출용 AI 영상을 제작했습니다.
+                전체 전시 영상 중 개별 파트를 단독 제작하거나, AI 베이스 소스를 제작해 모션 작업자의 후반 이펙트 작업으로 마무리하는 협업을 진행했습니다.
+              </p>
+
+              <!-- [수정 필요] 공개 가능한 대표 전시 영상이 있다면 임베드 (없으면 이 div 블록 삭제) -->
+              <div class="video-container">
+                <iframe
+                  src="https://www.youtube.com/embed/YOUTUBE_ID_EXHIBITION"
+                  title="오프라인 전시 AI 영상"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <!-- 5개 전시 스틸 이미지 + 참여 범위 명확 표기 ([수정 필요] 실제 역할에 맞게 뱃지 문구 조정) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/ex_woori.jpg" alt="우리은행 전시" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <span class="text-xs font-semibold text-blue-600">AI 영상 제작 · 모션 협업</span>
+                    <h4 class="font-bold text-gray-900 mt-1">우리은행 전시</h4>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/ex_busan.jpg" alt="부산신항 전시" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <span class="text-xs font-semibold text-blue-600">AI 영상 파트 담당</span>
+                    <h4 class="font-bold text-gray-900 mt-1">부산신항 전시</h4>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/ex_yecheon.jpg" alt="예천 벅스루미나 전시" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <span class="text-xs font-semibold text-blue-600">AI 영상 파트 담당</span>
+                    <h4 class="font-bold text-gray-900 mt-1">예천 벅스루미나 전시</h4>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/ex_garden.jpg" alt="어린이정원역 전시" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <span class="text-xs font-semibold text-blue-600">AI 영상 제작 · 모션 협업</span>
+                    <h4 class="font-bold text-gray-900 mt-1">어린이정원역 전시</h4>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/ex_dokdo.jpg" alt="독도평화호 전시" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <span class="text-xs font-semibold text-blue-600">AI 영상 파트 담당</span>
+                    <h4 class="font-bold text-gray-900 mt-1">독도평화호 전시</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `,
+        },
+
+        'proposal-asset': {
+          tag: '나노바나나 2.1 · GPT 2.6 · 어셋 디자인',
+          title: 'AI 제안서 콘티 디벨롭 & 어셋 디자인',
+          html: `
+            <div class="space-y-8">
+              <p class="text-gray-700 leading-relaxed text-sm md:text-base">
+                감독님의 러프 스케치를 나노바나나 2.1과 GPT 2.6으로 디벨롭해 프로젝트 제안서용 콘티 이미지로 완성했습니다.
+                또한 시나리오 완료와 애니메이션 발주 사이의 타이트한 콘티 일정에 맞춰 어셋 디자인을 선제적으로 정리해 제작 지연을 줄였습니다.
+              </p>
+
+              <!-- [수정 필요] Before/After 및 어셋 디자인 이미지 경로 -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/conti_before_after.jpg" alt="러프 스케치 AI 콘티 디벨롭 비교" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <h4 class="font-bold text-gray-900">제안서 콘티 디벨롭 (Before → After)</h4>
+                    <p class="text-sm text-gray-600 mt-1">감독님 러프 스케치 기반 AI 시안 디벨롭</p>
+                  </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <img src="./img/asset_design.jpg" alt="AI 활용 어셋 디자인" class="w-full aspect-video object-cover bg-gray-100" />
+                  <div class="p-4">
+                    <h4 class="font-bold text-gray-900">콘티 발주용 AI 어셋 디자인</h4>
+                    <p class="text-sm text-gray-600 mt-1">어셋팀 협업 및 콘티 발주 사전 디자인 정리</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `,
+        },
+      };
+
+      const pdCards = document.querySelectorAll('.pd-card');
+      const pdDetailBox = document.getElementById('pd-detail-box');
+      const pdDetailTag = document.getElementById('pd-detail-tag');
+      const pdDetailTitle = document.getElementById('pd-detail-title');
+      const pdDetailContent = document.getElementById('pd-detail-content');
+      const pdDetailClose = document.getElementById('pd-detail-close');
+
+      pdCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-pd-id');
+          const data = pdProjectsData[id];
+          if (!data) return;
+
+          pdCards.forEach((c) => c.classList.remove('active-card'));
+          card.classList.add('active-card');
+
+          pdDetailTag.textContent = data.tag;
+          pdDetailTitle.textContent = data.title;
+          pdDetailContent.innerHTML = data.html;
+          pdDetailBox.classList.remove('hidden');
+          pdDetailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      pdDetailClose.addEventListener('click', () => {
+        pdDetailBox.classList.add('hidden');
+        pdCards.forEach((c) => c.classList.remove('active-card'));
+      });
+
+      // 4. Existing 3D Animation Projects (기존 링크 전부 보존 + 흰 글씨 버그 수정)
+      const aniProjects = {
+        콩순이: {
+          title: 'Project 콩순이 (2025)',
+          videoUrl: 'https://www.youtube.com/embed/I9wKG8GhcEE',
+          links: [
+            { text: '48화 ‘모기야 그만해’ 애니메이션 작업 (59초)', time: '00:00~00:59', url: 'https://youtu.be/4pjvCyaVYEo?feature=shared' },
+            { text: '50화 ‘뭉치만 믿어’ 애니메이션 작업 (1분 20초)', time: '00:00~01:20', url: 'https://youtu.be/Bcrx6_Vr5Z4?feature=shared' },
+            { text: '52화 ‘콩순이의 생일파티’ 애니메이션 작업 (56초)', time: '00:47~01:17, 05:14~05:40', url: 'https://youtu.be/JsFyBN6X_Ew?feature=shared&t=47' },
+          ],
+        },
+        티니핑: {
+          title: 'Project 슈팅스타 캐치! 티니핑 (2024)',
+          videoUrl: 'https://www.youtube.com/embed/SWgR6ln65R8',
+          links: [
+            { text: '14화 ‘하트로즈에 온 노아’ 애니메이션 작업 (1분 58초)', url: 'https://www.youtube.com/watch?v=Qv1i-l_APuU' },
+            { text: '18화 ‘루루핑과 노래해요’ 애니메이션 작업 (2분 13초)', url: 'https://youtu.be/nMAFQGZvSzY?feature=shared&t=13' },
+            { text: '22화 ‘뽀뽀핑 따라 삼만리’ 애니메이션 작업 (2분)', url: 'https://youtu.be/_wBKAocQ3Fo?feature=shared&t=111' },
+          ],
+        },
+        카비온: {
+          title: 'Project 카비온 (2023)',
+          videoUrl: 'https://www.youtube.com/embed/I5WaXbvtJmc',
+          links: [
+            { text: '5화 ‘투란타의 분노’ 애니메이션 작업 (2분 56초)', time: '04:26~05:24, 05:38~05:59, 07:16~08:33, 10:48~11:12', url: 'https://www.youtube.com/watch?feature=shared&v=CYluk3fgL4Y' },
+            { text: '11화 ‘토잉토리는 귀여워’ 애니메이션 작업 (1분 8초)', time: '00:54~01:07, 03:48~04:17, 05:56~06:18', url: 'https://www.youtube.com/watch?feature=shared&v=2PLziHg8vWI' },
+          ],
+        },
+        스위트홈2: {
+          title: 'Project 스위트홈 시즌 2 (2022-2023)',
+          videoUrl: 'https://www.youtube.com/embed/pcMAl_dBN0A',
+          links: [
+            { text: '넷플릭스 드라마 스위트홈 시즌2 1화 숨바꼭질 괴물 애니메이션 작업 (27초)', url: 'https://www.youtube.com/watch?v=2QsGIzyiuJc&t=102s' },
+          ],
+        },
+        엄마까투리: {
+          title: 'Project 엄마까투리 시즌 5 (2022)',
+          videoUrl: 'https://www.youtube.com/embed/9Plqe-t8uAc',
+          links: [
+            { text: '39화 ‘세상에서 가장 큰 눈사람’ 애니메이션 작업 (36초)', time: '02:26~03:02', url: 'https://www.youtube.com/watch?feature=shared&v=-yiOqRuuA3Y' },
+          ],
+        },
+        슈퍼윙스8: {
+          title: 'Project 슈퍼윙스 시즌 8 (2022-2023)',
+          videoUrl: 'https://www.youtube.com/embed/XhIb-r7gs1I',
+          links: [
+            { text: '4화 ‘츄츄! 바게트 기차’ 애니메이션 작업 (35초)', url: 'https://youtu.be/xF21FcG_Wq0?feature=shared' },
+            { text: '9화 ‘신나는 용춤 대결’ 블로킹 작업 (15초)', url: 'https://youtu.be/JBMw0NhDyCs?feature=share' },
+          ],
+        },
+        방과후전쟁활동: {
+          title: 'Project 방과 후 전쟁활동 (2021-2023)',
+          videoUrl: 'https://www.youtube.com/embed/KZQ_1XUidEs',
+          links: [
+            { text: '2화/3화 프리비즈 작업, 카메라 구도 배치 및 씬 구상' },
+            { text: '본편 에피소드 소형구, 중형구 애니메이션 작업 (7분 28초)', url: 'https://www.youtube.com/watch?v=YXDAJ-mS5G4&list=PLxqZh18k2KNqI5GFlrr-iT1yjYnOmcQV1' },
+          ],
+        },
+        카트라이더: {
+          title: 'Project 카트라이더 Go Fast 뮤직비디오 (2021)',
+          videoUrl: 'https://www.youtube.com/embed/jSafysA915U',
+          links: [
+            { text: '카트라이더: 드리프트 Official MV 레이아웃, 블로킹 작업 (21초)', url: 'https://www.youtube.com/watch?feature=shared&v=9XCXH_oj2uI' },
+          ],
+        },
+      };
+
+      const aniCards = document.querySelectorAll('.ani-card');
+      const projectDetailsSection = document.getElementById('project-details');
+      const projectDetailsContainer = document.getElementById('project-details-container');
+
+      aniCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const projectId = card.getAttribute('data-project-id');
+          const project = aniProjects[projectId];
+          if (!project) return;
+
+          aniCards.forEach((c) => c.classList.remove('active-card'));
+          card.classList.add('active-card');
+
+          const linksHtml = project.links
+            .map((item) => {
+              const timeTag = item.time ? `<span class="text-xs text-gray-500 ml-2">(${item.time})</span>` : '';
+              if (item.url) {
+                return `
+                  <li class="py-1.5">
+                    <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-gray-800 hover:text-blue-600 font-medium transition">
+                      <i class="fas fa-play-circle text-blue-600 mr-2"></i>
+                      <span>${item.text}</span>
+                    </a>
+                    ${timeTag}
+                  </li>`;
+              }
+              return `
+                <li class="py-1.5 text-gray-800 font-medium">
+                  <i class="fas fa-film text-blue-600 mr-2"></i>${item.text}
+                </li>`;
+            })
+            .join('');
+
+          projectDetailsContainer.innerHTML = `
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-2xl md:text-3xl font-bold text-gray-900">${project.title}</h3>
+              <button type="button" id="ani-detail-close" class="text-gray-400 hover:text-gray-700 p-2 rounded-lg" aria-label="닫기">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+              </button>
+            </div>
+            <div class="video-container">
+              <iframe src="${project.videoUrl}" title="${project.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="max-w-3xl mx-auto mt-6 bg-gray-50 border border-gray-200 rounded-xl p-5">
+              <ul class="divide-y divide-gray-200/70 text-sm md:text-base">${linksHtml}</ul>
+            </div>
+          `;
+
+          projectDetailsSection.classList.remove('hidden');
+          projectDetailsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+          document.getElementById('ani-detail-close').addEventListener('click', () => {
+            projectDetailsSection.classList.add('hidden');
+            aniCards.forEach((c) => c.classList.remove('active-card'));
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
